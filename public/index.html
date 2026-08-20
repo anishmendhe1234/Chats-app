@@ -1,46 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Simple Chat</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Web - E2EE Chat</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <div class="chat-container">
 
-    <div class="chat-header">
-        <h2>💬 Simple Chat</h2>
-        <p>Online Chat Room</p>
+  <!-- WhatsApp Header -->
+  <div class="chat-header">
+    <div class="header-info">
+      <div class="avatar">💬</div>
+      <div>
+        <h2>Global Chat Room</h2>
+        <p class="status"><span id="online-count">1</span> online</p>
+      </div>
     </div>
-
-    <div id="messages" class="messages">
-        <!-- Messages will appear here -->
+    
+    <div class="header-actions">
+      <button id="theme-btn" class="icon-btn-header" title="Toggle Dark/Light Mode">🌙</button>
+      <button id="export-btn" class="icon-btn-header" title="Export Chat History">📄 Export</button>
+      <button id="clear-btn" class="clear-btn" title="Clear Chat History">🗑️ Clear</button>
     </div>
+  </div>
 
-    <form id="chat-form" class="chat-form">
+  <!-- Messages Container -->
+  <div id="messages" class="messages"></div>
 
-        <input
-            type="text"
-            id="username"
-            placeholder="Your name"
-            required
-        >
+  <!-- Typing Indicator -->
+  <div id="typing-indicator" class="typing-indicator hidden">
+    <span id="typing-text">Someone is typing...</span>
+  </div>
 
-        <input
-            type="text"
-            id="message"
-            placeholder="Type a message..."
-            required
-        >
+  <!-- Attachment Menu -->
+  <div id="attachment-menu" class="attachment-menu hidden">
+    <label class="attachment-item">
+      <span>📄</span> Document
+      <input type="file" id="document-input" accept=".pdf,.doc,.docx,.txt,.zip" hidden>
+    </label>
+    <label class="attachment-item">
+      <span>🖼️</span> Photos & Videos
+      <input type="file" id="image-input" accept="image/*,video/*" hidden>
+    </label>
+    <label class="attachment-item">
+      <span>✨</span> Custom Sticker
+      <input type="file" id="custom-sticker-input" accept="image/png,image/gif,image/webp" hidden>
+    </label>
+  </div>
 
-        <button type="submit">Send</button>
+  <!-- Sticker & Emoji Drawer -->
+  <div id="sticker-drawer" class="sticker-drawer hidden">
+    <div class="sticker-tabs">
+      <button type="button" class="tab-btn active" data-tab="custom">⭐ Pack</button>
+      <button type="button" class="tab-btn" data-tab="memes">🔥 Memes</button>
+      <button type="button" class="tab-btn" data-tab="gifs">👾 GIFs</button>
+      <button type="button" class="tab-btn" data-tab="emojis">😀 Emojis</button>
+    </div>
+    <div id="sticker-grid" class="sticker-grid"></div>
+  </div>
 
-    </form>
+  <!-- Recording Bar -->
+  <div id="recording-bar" class="recording-bar hidden">
+    <button type="button" id="cancel-recording-btn" class="icon-btn danger" title="Cancel Recording">🗑️</button>
+    <div class="recording-indicator">
+      <span class="rec-dot"></span>
+      <span id="recording-timer">00:00</span>
+      <span class="wave-anim">🎙️ Recording voice note...</span>
+    </div>
+    <button type="button" id="stop-send-voice-btn" class="send-voice-btn">Send Voice</button>
+  </div>
+
+  <!-- Footer Input Form -->
+  <form id="chat-form" class="chat-form">
+    <button type="button" id="sticker-toggle-btn" class="icon-btn" title="Stickers & Emojis">😀</button>
+    <button type="button" id="attach-btn" class="icon-btn" title="Attach Media">📎</button>
+    
+    <input type="text" id="username" placeholder="Your Name" required>
+    <input type="text" id="message" placeholder="Type a message..." autocomplete="off">
+
+    <button type="button" id="voice-btn" class="icon-btn" title="Record Voice Note">🎙️</button>
+
+    <button type="submit" id="send-btn" title="Send Message">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+      </svg>
+    </button>
+  </form>
+  <!-- Secure Server-Side Lock Screen (Visible by default) -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-modal">
+      <div class="lock-icon">🔒</div>
+      <h2 id="lock-title">Private Chat</h2>
+      <p id="lock-subtitle">Enter the secret PIN to enter</p>
+      
+      <input type="password" id="pin-input" maxlength="4" placeholder="••••" inputmode="numeric" autocomplete="off">
+      
+      <div class="lock-actions">
+        <button id="pin-submit-btn" class="pin-btn primary">Unlock</button>
+      </div>
+    </div>
+  </div>
 
 </div>
 

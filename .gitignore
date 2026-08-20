@@ -1,0 +1,10 @@
+
+
+# Create .gitignore
+cat << 'EOF' > .gitignore
+node_modules/
+key.pem
+cert.pem
+*.zip
+.env
+EOF
