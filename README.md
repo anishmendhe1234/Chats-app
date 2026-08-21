@@ -1,4 +1,4 @@
-cat << 'EOF' > /root/chats-app/README.md
+
 # 💬 ChatsApp — Real-Time Messenger
 
 A fast, lightweight, real-time chat application inspired by the modern Hike Messenger interface. Built with Node.js, Express, and Socket.IO, featuring end-to-end media sharing, ephemeral room controls, and a server-verified security lock.
