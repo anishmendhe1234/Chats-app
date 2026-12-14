@@ -1,10 +1,45 @@
-
-
-# Create .gitignore
-cat << 'EOF' > .gitignore
+# Dependencies
 node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# SSL certificates and private keys
 key.pem
 cert.pem
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# Runtime files
+*.pid
+*.seed
+pids/
+
+# Coverage and test reports
+coverage/
+
+# Build files
+dist/
+build/
+
+# Archives
 *.zip
-.env
-EOF
+*.tar
+*.gz
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
